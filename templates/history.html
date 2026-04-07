@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>History</title>
+</head>
+
+<body>
+
+<h2>Your History</h2>
+
+{% for item in history %}
+<div style="margin-bottom:20px;">
+    <img src="{{ item.image }}" width="200">
+    <p>Style: {{ item.style }}</p>
+    <p>Room: {{ item.room }}</p>
+</div>
+{% endfor %}
+
+<a href="/">Back</a>
+
+</body>
+</html>

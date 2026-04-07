@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT SIDE (2 IMAGES) */
+.left {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: #f4f4f4;
+}
+
+.image-box {
+    text-align: center;
+}
+
+.image-box img {
+    width: 80%;
+    max-width: 500px;
+    border-radius: 12px;
+}
+
+/* RIGHT PANEL */
+.right {
+    flex: 1;
+    padding: 20px;
+    background: white;
+}
+
+/* TABS */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tab {
+    padding: 8px 12px;
+    background: #eee;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: black;
+    color: white;
+}
+
+/* BULLETS */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin: 6px 0;
+}
+
+/* SMALL IMAGES */
+.small-imgs {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.small-imgs img {
+    width: 70px;
+    height: 50px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal img {
+    max-width: 80%;
+    max-height: 80%;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 20px;
+    display: inline-block;
+    padding: 10px 15px;
+    background: black;
+    color: white;
+    text-decoration: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LEFT -->
+<div class="left">
+
+    <div class="image-box">
+        <h4>🧱 Original Room</h4>
+        <img src="{{ uploaded }}">
+    </div>
+
+    <div class="image-box">
+        <h4>✨ Generated Design</h4>
+        <img src="{{ image }}" onclick="showImage(this.src)">
+    </div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('colors', this)">🎨 Colors</div>
+        <div class="tab" onclick="showTab('furniture', this)">🛋️ Furniture</div>
+        <div class="tab" onclick="showTab('decor', this)">🖼️ Decor</div>
+    </div>
+
+    <div id="content">
+
+        <h3>🎨 Color Suggestions</h3>
+        <ul>
+            <li>Use soft neutral tones (white, beige, grey)</li>
+            <li>Add one accent wall for depth</li>
+            <li>Use warm tones for cozy feeling</li>
+        </ul>
+
+        <div class="small-imgs">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0" onclick="showImage(this.src)">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d" onclick="showImage(this.src)">
+            <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c" onclick="showImage(this.src)">
+        </div>
+
+    </div>
+
+    <a href="/" class="btn">⬅ Back</a>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="closeImage()">
+    <img id="modalImg">
+</div>
+
+<script>
+
+function showImage(src) {
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("modalImg").src = src;
+}
+
+function closeImage() {
+    document.getElementById("modal").style.display = "none";
+}
+
+function showTab(type, element) {
+    let content = document.getElementById("content");
+
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    element.classList.add("active");
+
+    if (type === "colors") {
+        content.innerHTML = `
+        <h3>🎨 Color Suggestions</h3>
+        <ul>
+            <li>Soft neutral palette</li>
+            <li>Accent wall for contrast</li>
+            <li>Warm cozy tones</li>
+        </ul>
+        <div class="small-imgs">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0" onclick="showImage(this.src)">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d" onclick="showImage(this.src)">
+            <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c" onclick="showImage(this.src)">
+        </div>`;
+    }
+
+    else if (type === "furniture") {
+        content.innerHTML = `
+        <h3>🛋️ Furniture Suggestions</h3>
+        <ul>
+            <li>Centered bed placement</li>
+            <li>Minimal furniture layout</li>
+            <li>Modern side tables</li>
+        </ul>
+        <div class="small-imgs">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc" onclick="showImage(this.src)">
+            <img src="https://images.unsplash.com/photo-1582582494700-47b59f4b85b6" onclick="showImage(this.src)">
+            <img src="https://images.unsplash.com/photo-1560448075-bb485b067938" onclick="showImage(this.src)">
+        </div>`;
+    }
+
+    else {
+        content.innerHTML = `
+        <h3>🖼️ Decor Suggestions</h3>
+        <ul>
+            <li>Wall frames & paintings</li>
+            <li>Indoor plants</li>
+            <li>Soft rugs & textures</li>
+        </ul>
+        <div class="small-imgs">
+            <img src="https://images.unsplash.com/photo-1618220179428-22790b461013" onclick="showImage(this.src)">
+            <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154" onclick="showImage(this.src)">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7" onclick="showImage(this.src)">
+        </div>`;
+    }
+}
+
+</script>
+
+</body>
+</html>

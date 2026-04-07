@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Interior AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Interior AI</h2>
+
+    <!-- UPLOAD -->
+    <form action="/generate" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image">
+
+        <select name="style">
+            <option value="modern">Modern</option>
+            <option value="luxury">Luxury</option>
+            <option value="minimal">Minimal</option>
+        </select>
+
+        <select name="room">
+            <option value="bedroom">Bedroom</option>
+            <option value="living">Living Room</option>
+        </select>
+
+        <button>Generate</button>
+    </form>
+
+    <!-- EXTRA TOOLS -->
+    <div class="tools">
+        <h3>Tools</h3>
+        <p>🎨 Styles</p>
+        <p>🛋️ Furniture</p>
+        <p>💡 Lighting</p>
+    </div>
+
+</div>
+
+<div class="main">
+    <h1>Upload & Generate Interior Design</h1>
+</div>
+
+</body>
+</html>
